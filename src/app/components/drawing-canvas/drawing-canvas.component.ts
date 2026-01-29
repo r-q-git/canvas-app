@@ -4,12 +4,13 @@ import { CanvasDrawingService } from '../../services/canvas-drawing.service';
 @Component({
   selector: 'app-drawing-canvas',
   templateUrl: './drawing-canvas.component.html',
-  styleUrls: ['./drawing-canvas.component.css']
+  styleUrls: ['./drawing-canvas.component.css'],
 })
 export class DrawingCanvasComponent implements AfterViewInit {
-  @ViewChild('canvas', { static: false }) canvasRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('canvas', { static: false })
+  canvasRef!: ElementRef<HTMLCanvasElement>;
 
-  constructor(private drawingService: CanvasDrawingService) { }
+  constructor(private drawingService: CanvasDrawingService) {}
 
   ngAfterViewInit(): void {
     const canvas = this.canvasRef.nativeElement;
