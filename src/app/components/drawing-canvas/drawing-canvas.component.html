@@ -1,0 +1,115 @@
+<div class="flex flex-col items-center min-h-screen bg-gray-100 p-6">
+  <!-- Header -->
+  <div class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-800 text-center">
+      Canvas Drawing App
+    </h1>
+    <p class="text-gray-600 text-center mt-2">
+      Click the pencil to start drawing, then use your mouse to draw on the
+      canvas
+    </p>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="flex gap-4 mb-6 p-4 bg-white rounded-lg shadow-md">
+    <!-- Pencil Button -->
+    <button
+      (click)="togglePencil()"
+      [class]="
+        'flex items-center gap-2 px-4 py-2 rounded-md font-medium transition-colors ' +
+        (isPencilActive()
+          ? 'bg-blue-600 text-white hover:bg-blue-700'
+          : 'bg-gray-200 text-gray-700 hover:bg-gray-300')
+      "
+      title="Toggle Drawing Mode"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
+        ></path>
+      </svg>
+      {{ isPencilActive() ? "Drawing Active" : "Activate Pencil" }}
+    </button>
+
+    <!-- Save Button -->
+    <button
+      (click)="saveAsSVG()"
+      class="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 font-medium transition-colors"
+      title="Save as SVG"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+        ></path>
+      </svg>
+      Save SVG
+    </button>
+
+    <!-- Clear Button -->
+    <button
+      (click)="clearCanvas()"
+      class="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 font-medium transition-colors"
+      title="Clear Canvas"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+        ></path>
+      </svg>
+      Clear
+    </button>
+  </div>
+
+  <!-- Canvas Container -->
+  <div class="bg-white rounded-lg shadow-lg p-4">
+    <canvas
+      #canvas
+      class="border-2 border-gray-300 rounded cursor-crosshair"
+      [class.cursor-crosshair]="isPencilActive()"
+      [class.cursor-default]="!isPencilActive()"
+      (mousedown)="onMouseDown($event)"
+      (mousemove)="onMouseMove($event)"
+      (mouseup)="onMouseUp()"
+      (mouseleave)="onMouseUp()"
+    >
+      Your browser does not support the canvas element.
+    </canvas>
+  </div>
+
+  <!-- Instructions -->
+  <div class="mt-6 text-center text-gray-600 max-w-md">
+    <p class="mb-2">
+      <strong>Instructions:</strong>
+    </p>
+    <ul class="text-sm space-y-1">
+      <li>• Click the "Activate Pencil" button to enable drawing mode</li>
+      <li>• Click and drag on the canvas to draw</li>
+      <li>• Use "Save SVG" to download your drawing</li>
+      <li>• Use "Clear" to start over</li>
+    </ul>
+  </div>
+</div>
